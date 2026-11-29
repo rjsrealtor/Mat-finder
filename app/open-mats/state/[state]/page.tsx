@@ -5,7 +5,7 @@ import ListingsApp from "@/components/ListingsApp";
 import { fetchAllListings } from "@/lib/supabase/public";
 import { SITE_URL, groupByCity, groupByGym, groupByState, isVisitable, type StateGroup } from "@/lib/cities";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // daily (was hourly) — keeps Vercel Fluid Active CPU well inside the free tier (2026-11-29)
 export const dynamicParams = true;
 
 async function getState(slug: string): Promise<StateGroup | null> {

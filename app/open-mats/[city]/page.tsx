@@ -57,7 +57,7 @@ function faqs(c: CityGroup): { q: string; a: string }[] {
 
 // Pages are built ahead of time and refreshed hourly; a city added since the
 // last build is generated on its first visit.
-export const revalidate = 3600;
+export const revalidate = 86400; // daily (was hourly) — keeps Vercel Fluid Active CPU well inside the free tier (2026-11-29)
 export const dynamicParams = true;
 
 async function getCity(slug: string): Promise<{ city: CityGroup; others: CityGroup[] } | null> {

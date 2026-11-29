@@ -3,7 +3,7 @@ import Link from "next/link";
 import { fetchAllListings } from "@/lib/supabase/public";
 import { groupByCity, isVisitable, regionHeading, stateSlug } from "@/lib/cities";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // daily (was hourly) — keeps Vercel Fluid Active CPU well inside the free tier (2026-11-29)
 
 export const metadata: Metadata = {
   title: "BJJ Open Mats by City, Worldwide | Mat Finder",

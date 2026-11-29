@@ -3,7 +3,7 @@ import { fetchAllListings } from "@/lib/supabase/public";
 import { SITE_URL, groupByCity, groupByGym, groupByState } from "@/lib/cities";
 import type { ListingWithRating } from "@/lib/types";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // daily (was hourly) — keeps Vercel Fluid Active CPU well inside the free tier (2026-11-29)
 
 function lastModified(listings: ListingWithRating[]) {
   const t = Math.max(0, ...listings.map((l) => new Date(l.updated_at).getTime() || 0));
