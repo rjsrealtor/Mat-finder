@@ -6,7 +6,7 @@ import { groupByCity, isVisitable, SITE_URL } from "@/lib/cities";
 
 // Re-fetch listings from Supabase at most every 5 minutes; a new listing
 // still shows right away for the person who added it (the client reloads).
-export const revalidate = 300;
+export const revalidate = 3600; // hourly (was every 5 min) — Vercel free-tier CPU (2026-11-29)
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
